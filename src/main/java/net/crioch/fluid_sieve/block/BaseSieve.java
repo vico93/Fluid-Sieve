@@ -59,7 +59,7 @@ public class BaseSieve extends Block implements SimpleWaterloggedBlock {
     @Override
     protected FluidState getFluidState(BlockState state) {
         if (state.getValue(BlockStateProperties.WATERLOGGED)) {
-            return Fluids.WATER.defaultFluidState();
+            return Fluids.WATER.getSource();
         }
 
         return super.getFluidState(state);
@@ -133,9 +133,8 @@ public class BaseSieve extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        BlockPos pos = ctx.getClickedPos();
-        FluidState fluidState = ctx.getLevel().getFluidState(pos);
-        return this.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, fluidState.getType() == Fluids.WATER);
+        FluidState fluidState = ctx.getClickedFluidState();
+        return this.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
     }
 
     @Override

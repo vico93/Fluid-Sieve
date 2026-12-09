@@ -18,14 +18,14 @@ public class FluidSieveBlocks {
         STRING_SIEVE = register(
                 "string_sieve",
                 new BaseSieve(
-                        Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).pushReaction(PushReaction.DESTROY).setId(key("string_sieve")),
+                        Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).pushReaction(PushReaction.POPPED).setId(key("string_sieve")),
                         id("string_sieve")
                 )
         );
         DENSE_SIEVE = register(
                 "dense_sieve",
                 new BaseSieve(
-                        Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).pushReaction(PushReaction.DESTROY).setId(key("dense_sieve")),
+                        Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).pushReaction(PushReaction.POPPED).setId(key("dense_sieve")),
                         id("dense_sieve")
                 )
         );
