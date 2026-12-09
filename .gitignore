@@ -119,6 +119,7 @@ run/
 
 # Local Codex configuration and secrets
 .codex/
+.opencode/
 opencode.jsonc
 .env
 opencode.json
