@@ -10,22 +10,18 @@
                     {
                         "type": "minecraft:loot_table",
                         "value": "fluid_sieve:sieve/dense_sieve/water",
-                        "conditions": [
-                            {
-                                "condition": "minecraft:block_state_property",
-                                "block": "fluid_sieve:dense_sieve"
-                            }
-                        ]
+                        "condition": {
+                            "type": "minecraft:match_block",
+                            "blocks": "fluid_sieve:dense_sieve"
+                        }
                     },
                     {
                         "type": "minecraft:loot_table",
                         "value": "fluid_sieve:sieve/string_sieve/water",
-                        "conditions": [
-                            {
-                                "condition": "minecraft:block_state_property",
-                                "block": "fluid_sieve:string_sieve"
-                            }
-                        ]
+                        "condition": {
+                            "type": "minecraft:match_block",
+                            "blocks": "fluid_sieve:string_sieve"
+                        }
                     }
                 ]
             }

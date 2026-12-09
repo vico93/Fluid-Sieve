@@ -4,7 +4,6 @@ import java.util.Iterator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -32,12 +31,12 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.crioch.fluid_sieve.FluidSieveMod;
 
 public class BaseSieve extends Block implements SimpleWaterloggedBlock {
     private static final VoxelShape SELECTION_SHAPE = Shapes.or(
@@ -171,7 +170,7 @@ public class BaseSieve extends Block implements SimpleWaterloggedBlock {
             builder.withOptionalParameter(LootContextParams.THIS_ENTITY, entitiesWithinBlock.get(random.nextInt(entitiesWithinBlock.size())));
         }
 
-        return lootTable.getRandomItems(builder.create(LootContextParamSets.BLOCK));
+        return lootTable.getRandomItems(builder.create(FluidSieveMod.SIEVE_LOOT_PARAMS));
     }
 
     private static void spawnStacksInWorld(ServerLevel world, BlockPos pos, List<ItemStack> stacks) {
