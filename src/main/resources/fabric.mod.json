@@ -2,11 +2,14 @@
   "schemaVersion": 1,
   "id": "fluid_sieve",
   "version": "${version}",
-  "name": "Fluid Sieve",
-  "description": "",
-  "authors": [],
+  "name": "Fluid Sieve: Rewoven",
+  "description": "Adds sieves that filter items from fluids and entities",
+  "authors": [
+    "Vico"
+  ],
+  "contributors": ["Crioch"],
   "contact": {
-    "repo": "https://github.com/samjb/Fluid Sieve"
+    "repo": "https://github.com/vico93/Fluid-Sieve"
   },
   "license": "MIT",
   "icon": "assets/fluid_sieve/icon.png",
