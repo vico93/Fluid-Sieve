@@ -14,20 +14,17 @@
 
 ## Versioning and Porting Context (Read First)
 - Historical baseline (old branch/work): `1.21.7` era was obfuscated and relied on Loom-centric tooling.
-- Current target line: `26.1` snapshots are unobfuscated under the new versioning model.
-- Current repository snapshot target: `26.1-snapshot-10`.
-- Near-future migration target: `26.1-snapshot-11`.
-- Important: the repo still contains Loom traces from prior work; treat these as migration residue unless explicitly needed.
-- Agent policy: keep builds passing today, but prefer changes that move toward unobfuscated `26.1+` workflows.
+- Current repository target: Minecraft `26.4` (stable), with Java 25.
+- Use unobfuscated Mojang names with the `net.fabricmc.fabric-loom` plugin; there is no separate mappings dependency.
 
 ## Mandatory mcdev MCP Initialization Rule
 - If you use mcdev MCP tools for Minecraft internals in a task, initialize version first.
 - Required first call: `mc_set_version` (tool name in this environment: `mcdev_mc_set_version`).
 - Do this before `search`, `get_class`, `get_method`, or any other mcdev call.
 - Use the task target version explicitly.
-- Current default in this repo: `26.1-snapshot-10`.
+- Current default in this repo: `26.4`.
 - Example sequence:
-  - `mcdev_mc_set_version(version="26.1-snapshot-10")`
+  - `mcdev_mc_set_version(version="26.4")`
   - then call other `mcdev_*` tools.
 
 ## Repository Layout
